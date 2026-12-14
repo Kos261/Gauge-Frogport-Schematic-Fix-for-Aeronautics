@@ -22,7 +22,8 @@ This addon currently preserves:
 
 - **Factory Gauge → Factory Gauge connections inside the same schematic**
   - source/target relationship
-  - connection amount
+  - connection amount (recipe input amount)
+  - configured recipe output amount (`RecipeOutput`)
   - arrow bend mode
   - connections are stored as schematic-local node IDs, not absolute world coordinates
 - **Frogport → Chain Conveyor targets**
@@ -50,8 +51,10 @@ do not invalidate gauge-to-gauge links.
 
 ## Important
 
-**Create a new schematic after installing this addon.** Existing `.nbt` schematic files do not contain the
-extra graph metadata and cannot be repaired automatically.
+**Create a new schematic after installing this addon.** Existing `.nbt` schematic files made without this
+addon do not contain the extra graph metadata and cannot be repaired automatically. Schematics made with
+version `0.2.1` still restore their gauge connections, but they do not contain the new `RecipeOutput` metadata,
+so their configured recipe output falls back to Create's safe-NBT value of `1`.
 
 Install the mod on **both client and server**. Export happens from the player's schematic tools while final
 block placement/reconstruction happens in the world/server.
@@ -76,7 +79,7 @@ Using the included Gradle wrapper (only JDK 21 is required):
 Output:
 
 ```text
-build/libs/factory_schematic_fix-0.2.1.jar
+build/libs/factory_schematic_fix-0.2.2.jar
 ```
 
 A GitHub Actions workflow is included (`.github/workflows/build.yml`), so pushing this project to GitHub and

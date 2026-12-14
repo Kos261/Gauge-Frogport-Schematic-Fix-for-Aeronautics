@@ -51,6 +51,13 @@ public final class GaugeGraphRuntime {
                 continue;
 
             session.nodes.put(nodeTag.getInt("Id"), panel.getPanelPosition());
+
+            // Schematics produced by older versions of this addon do not carry
+            // RecipeOutput. In that case keep Create's safe-NBT default of 1.
+            if (nodeTag.contains("RecipeOutput", Tag.TAG_INT)) {
+                panel.recipeOutput = nodeTag.getInt("RecipeOutput");
+                panel.panelBE().notifyUpdate();
+            }
         }
 
         ListTag edgeList = metadata.getList("Edges", Tag.TAG_COMPOUND);

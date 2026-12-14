@@ -4,12 +4,12 @@ license="MIT"
 
 [[mods]]
 modId="factory_schematic_fix"
-version="0.2.1"
+version="0.2.2"
 displayName="Create Factory Schematic Fix"
 authors="Konstanty"
 description='''
 Preserves Create Factory Gauge and Frogport/Chain Conveyor connections when schematics
-are exported and printed, including rotations/mirroring. Also preserves internal Factory Gauge,
+are exported and printed, including rotations/mirroring and Factory Gauge autocrafting layouts. Also preserves internal Factory Gauge,
 Frogport and Chain Conveyor connection data across Sable assembly/disassembly.
 '''
 

@@ -70,6 +70,9 @@ public final class GaugeGraphData {
                 CompoundTag nodeTag = new CompoundTag();
                 nodeTag.putInt("Id", id);
                 nodeTag.putString("Slot", slot.name());
+                // Create intentionally sanitizes this to 1 in writeSafe(). Preserve the
+                // configured recipe output in our schematic-local metadata instead.
+                nodeTag.putInt("RecipeOutput", panel.recipeOutput);
                 metadata.getList("Nodes", Tag.TAG_COMPOUND).add(nodeTag);
                 nodes.put(panel.getPanelPosition(), new Node(id, panel, metadata));
             }

@@ -2,9 +2,11 @@ package pl.konstanty.factoryschematicfix.mixin;
 
 import com.simibubi.create.content.logistics.factoryBoard.FactoryPanelBehaviour;
 import com.simibubi.create.content.logistics.factoryBoard.FactoryPanelBlockEntity;
+import com.simibubi.create.foundation.utility.CreateLang;
 import net.createmod.catnip.levelWrappers.SchematicLevel;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -23,6 +25,20 @@ public abstract class FactoryPanelBehaviourMixin {
         CallbackInfo ci
     ) {
         FactoryPanelBehaviour self = (FactoryPanelBehaviour) (Object) this;
+        // Create's ordinary NBT retains the ordered 3x3 crafting layout, but
+        // writeSafe strips it. Copy only that native field, never inventories,
+        // promises or absolute connection positions. This must run both on
+        // export and when the SchematicLevel is serialized for placement.
+        if (self.active && !self.activeCraftingArrangement.isEmpty()) {
+            String slotKey = CreateLang.asId(self.slot.name());
+            CompoundTag full = new CompoundTag();
+            self.write(full, registries, true);
+            CompoundTag safePanel = nbt.getCompound(slotKey);
+            CompoundTag fullPanel = full.getCompound(slotKey);
+            if (nbt.contains(slotKey, Tag.TAG_COMPOUND) && fullPanel.contains("Craft", Tag.TAG_LIST))
+                safePanel.put("Craft", fullPanel.getList("Craft", Tag.TAG_COMPOUND).copy());
+        }
+
         FactoryPanelBlockEntity blockEntity = self.panelBE();
         Level level = blockEntity.getLevel();
 
